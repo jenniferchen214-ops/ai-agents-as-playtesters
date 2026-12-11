@@ -29,3 +29,33 @@ Final score **208**. Highest tile **32**. The final Right input merged two 8s in
 **Setup.** I used cloud Chrome with the interactive browser tool after local Chromium failed to launch. The new tab showed 0 moves, 0 best score, and two starting tiles. I could verify that the game began on a fresh board, but could not independently confirm that the tab had an isolated browser storage context. The exact model label was also unavailable.
 
 **Protocol review.** The agent reported completed gameplay. This attempt is excluded from the main sample because storage isolation could not be verified. Raw ratings are retained above.
+
+## Attempt 2 — Completed
+
+The exact prompt and model label for this pasted report were not independently verified.
+
+### 2048 Version A — Trial complete
+
+**30 verified board-changing moves · Final score 192 · Highest tile 32**
+
+The game opened in English on the default **4×4** board. The starting score was **0**, with a **2 at R2C1** and a **2 at R3C4**. Rows are numbered top to bottom and columns left to right.
+
+| Move | Direction | Observed board change | Score |
+| ---- | --------- | --------------------- | ----- |
+| 1 | Left | The 2 at R3C4 slid to R3C1. The 2 at R2C1 stayed in place. A new 2 appeared at R3C3. | 0 → 0 |
+| 2 | Down | The 2s in column 1 merged into a 4 at R4C1. The 2 at R3C3 slid to R4C3, and a new 2 appeared at R3C3. | 0 → 4 |
+
+**Stopping evidence.** The 30th move was Down. The 2 at R2C2 slid to R3C2, and a new 2 appeared at R3C1. The board changed while the score stayed at 192. No Game Over message was visible, so the trial stopped at the 30-move limit.
+
+| Rating | Score |
+| ------ | ----- |
+| Engagement | 8/10 |
+| Functionality of controls, instructions, and feedback | 8/10 |
+| Willingness to keep playing | 8/10 |
+| **Total** | **24/30** |
+
+**Strength.** The first merge matched the on-page instructions and gave immediate feedback. Two 2s became a 4, and the score increased by 4 on the same move.
+
+**Issue.** The page displayed “Offline play is unavailable” during setup. Online gameplay worked through all 30 moves.
+
+**Environment.** Chrome for Testing Headless Shell **148.0.7778.97**, controlled with **Python Playwright 1.62.0** in a fresh, non-persistent context. The standard Playwright browser was missing, and its installer returned HTTP 403. I downloaded Chrome for Testing separately and used the environment’s HTTPS proxy after direct navigation returned `net::ERR_EMPTY_RESPONSE`. No gameplay deviations. The exact model label was unverified.
