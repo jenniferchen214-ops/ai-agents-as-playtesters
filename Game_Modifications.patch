@@ -1,0 +1,61 @@
+--- a/play/water-sort/A/index.html
++++ b/play/water-sort/B/index.html
+@@ -58,7 +58,7 @@
+     cursor: pointer;
+     transition: transform .16s cubic-bezier(.3,.75,.4,1), border-color .16s;
+   }
+-  .tube.sel { transform: translateY(-10px); border-color: rgba(255,255,255,.6); }
++  .tube.sel, .tube.sel.done { transform: translateY(-10px); border-color: #ffe57a; outline: 3px solid #ffe57a; outline-offset: 3px; }
+   .tube.done { border-color: rgba(120,235,160,.75); box-shadow: 0 0 0 2px rgba(120,235,160,.22); }
+   .tube.nope { animation: nope .3s ease; }
+   @keyframes nope { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+--- a/play/gem-match/B/index.html
++++ b/play/gem-match/A/index.html
+@@ -15,7 +15,7 @@
+ 
+     <section class="hud" aria-label="Game statistics">
+       <div class="stat"><span class="stat-label">Score</span><span class="stat-value" id="score">0</span></div>
+-      <div class="stat"><span class="stat-label">Moves</span><span class="stat-value" id="moves">20</span></div>
++      <div class="stat"><span class="stat-label">Moves</span><span class="stat-value" id="moves">30</span></div>
+       <div class="stat"><span class="stat-label">Best</span><span class="stat-value" id="best">0</span></div>
+     </section>
+ 
+--- a/play/gem-match/B/game.js
++++ b/play/gem-match/A/game.js
+@@ -35,9 +35,9 @@
+ 
+   function newGame() {
+     newBoard();
+-    score = 0; moves = 20; sel = null; busy = false;
++    score = 0; moves = 30; sel = null; busy = false;
+     best = bestKey();
+-    scoreEl.textContent = '0'; movesEl.textContent = '20'; bestEl.textContent = String(best);
++    scoreEl.textContent = '0'; movesEl.textContent = String(moves); bestEl.textContent = String(best);
+     messageEl.textContent = 'Swap adjacent gems to match three or more.';
+     draw();
+   }
+--- a/play/2048/A/index.html
++++ b/play/2048/B/index.html
+@@ -88,7 +88,7 @@
+     </div>
+ 
+     <p class="game-explanation">
+-      <strong class="important">How to play:</strong> Use your <strong>arrow keys</strong> or <strong>swipe the board</strong> to move the tiles. When two tiles with the same number touch, they <strong>merge into one!</strong>
++      <strong class="important">How to play:</strong> Press an <strong>arrow key</strong> or <strong>swipe</strong> to slide all tiles in that direction. Two tiles with the same number merge into one tile worth twice as much. Each tile can merge only once per move. <strong>Example:</strong> Swipe left on [2, 2, 4, empty] to get [4, 4, empty, empty], before the game adds a new tile.
+     </p>
+     <hr>
+     <p>
+--- a/play/retroban/B/themes/default.css
++++ b/play/retroban/A/themes/default.css
+@@ -1,7 +1,7 @@
+ :root {
+     --tile-set: url("images/tileset-colors-8x8.png");
+-    --bg-color: #252525;
+-    --fg-color: #eaeaea;
+-    --light-color: #a6a6a6;
+-    --dark-color: #474747;
++    --bg-color: #101010;
++    --fg-color: #ffffff;
++    --light-color: #e2e2e2;
++    --dark-color: #777777;
+ }
